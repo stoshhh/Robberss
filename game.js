@@ -75,10 +75,22 @@ function draw() {
 const SURF = ['floor', 'floor2', 'brick', 'asph', 'velvet', 'bench', 'bwall', 'wall', 'carpet', 'pave', 'brickb'], NON = { metal: 'n' };
 const FILES = ['a/room.glb', 'a/gun.glb', 'a/guard1.glb', 'a/guard2.glb', 'a/clerk.glb', 'a/lady.glb', 'a/gent.glb', 'a/swat.glb', 'a/cop.glb', 'a/arm.glb', 'a/snd.mp3', 'a/snd.json', 'a/sleeve_c.jpg', 'a/sleeve_n.jpg', 'a/room.json', 'a/env.hdr', 'a/env2.hdr', 'a/street.glb', 'a/lm_street.avif', 'a/loot.glb', 'a/lm_drf.avif', 'a/lm_shell.avif', 'a/lm_furn.avif', 'a/lm_back.avif', 'a/lm_yard.avif', 'a/lm_door1.avif', 'a/lm_door2.avif', 'a/lm_safedoor.avif', 'a/marble_c.jpg', 'a/plaster_n.jpg', 'a/fabric_n.jpg'];
 FILES.push('a/tex.json', 'a/tex_c0.webp', 'a/tex_c1.webp', 'a/tex_c2.webp', 'a/tex_n0.webp', 'a/tex_n1.webp', 'a/tex_n2.webp', 'a/tex_n3.webp');   // листы текстур
+const MOB = (isTouch || /[?&]m=1/.test(location.search)) && !!R.extensions.get('WEBGL_compressed_texture_astc');
+if (MOB) { const L = FILES.filter(f => /glb$|hdr$|snd|room\.json/.test(f)).map(f => f.replace(/^a\/(clerk|cop|gent|guard1|guard2|lady|swat|gun)\.glb$/, 'm/$1.glb')); FILES.length = 0; FILES.push(...L, 'm/tex.json', 'm/tex_c.bin', 'm/tex_n.bin', 'm/tex_l.bin'); }
+const stage = s => { try { s ? localStorage.setItem('robbers.stage', s) : localStorage.removeItem('robbers.stage'); } catch (e) { } };
+try { const s = localStorage.getItem('robbers.stage'); if (s) { const d = document.createElement('div'); d.style.cssText = 'margin-top:14px;font-size:17px;opacity:.6'; d.textContent = 'Last run stopped at: ' + s; $('play').parentNode.appendChild(d); } } catch (e) { }
+async function loadMob(P) {      // по одному, исходники сразу выбрасываем
+  for (const n of ['room', 'gun', 'guard1', 'guard2', 'clerk', 'lady', 'gent', 'swat', 'cop', 'street', 'loot', 'arm']) { stage('model ' + n); const f = buf[`m/${n}.glb`] ? `m/${n}.glb` : `a/${n}.glb`; A[n] = await P(f); delete buf[f]; }
+  const I = JSON.parse(new TextDecoder().decode(buf['m/tex.json'])), B = {}, FM = { 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format, 8: THREE.RGBA_ASTC_8x8_Format }, an = R.capabilities.getMaxAnisotropy();
+  for (const k of 'cnl') { stage('textures ' + k); const f = `m/tex_${k}.bin`; B[k] = await new Response(new Blob([buf[f]]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); delete buf[f]; }
+  for (const n in I) { const [f, off, w, h, b, s, L] = I[n], mp = []; let o = off; L.forEach((l, i) => { mp.push({ data: new Uint8Array(B[f], o, l), width: Math.max(1, w >> i), height: Math.max(1, h >> i) }); o += l; });
+    const t = new THREE.CompressedTexture(mp, w, h, FM[b]); if (s) t.colorSpace = THREE.SRGBColorSpace; if (f === 'l') t.minFilter = THREE.LinearFilter; else { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(4, an); } t.needsUpdate = true; A[n] = t; }
+  A.info = JSON.parse(new TextDecoder().decode(buf['a/room.json']));
+}
 const buf = {}, A = {};
 async function loadAll() {
   A.ph = await (await fetch('a/ph.json')).json(); for (const f of ['ph_street', 'ph_loot']) Object.assign(A.ph, await (await fetch(`a/${f}.json`)).json()); 
-  let got = 0, done = 0; const total = 63162029;
+  let got = 0, done = 0; const total = MOB ? 93213993 : 62899495;
   const upd = () => { $('play').textContent = `Loading ${Math.min(99, Math.round(100 * Math.max(got / total, done / FILES.length * .5)))}%`; };
   const queue = FILES.slice(), worker = async () => { while (queue.length) await grab(queue.shift()); }, grab = async f => {
     const r = await fetch(f); if (!r.ok) throw Error(f + ' ' + r.status);
@@ -86,6 +98,7 @@ async function loadAll() {
     else buf[f] = await r.arrayBuffer(); done++; upd();
   }; await Promise.all(Array.from({ length: 8 }, worker));
   const gl = new GLTFLoader(), P = f => gl.parseAsync(buf[f], '');
+  if (MOB) { const c = self.createImageBitmap; self.createImageBitmap = undefined; await loadMob(P); self.createImageBitmap = c; } else {
   const cib = self.createImageBitmap; self.createImageBitmap = undefined;   // текстуры моделей через <img>, а не fetch(blob:)
   const jobs = ['room', 'gun', 'guard1', 'guard2', 'clerk', 'lady', 'gent', 'swat', 'cop', 'street', 'loot', 'arm'].map(n => P(`a/${n}.glb`)); self.createImageBitmap = cib;
   [A.room, A.gun, A.guard1, A.guard2, A.clerk, A.lady, A.gent, A.swat, A.cop, A.street, A.loot, A.arm] = await Promise.all(jobs);
@@ -98,6 +111,7 @@ async function loadAll() {
     const t = new THREE.Texture(im); t.flipY = false; t.anisotropy = Math.min(8, an); t.needsUpdate = true; const n = f.slice(2).replace(/\..*/, '');
     if (/^lm|_[cd]$|street/.test(n)) t.colorSpace = THREE.SRGBColorSpace; if (/^lm/.test(n)) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.anisotropy = 1; } if (!/^lm|street/.test(n)) t.wrapS = t.wrapT = THREE.RepeatWrapping; A[n] = t;
   }));
+  } stage('reflections');
   const pm = new THREE.PMREMGenerator(R); for (const k of ['env', 'env2']) { const h = new HDRLoader().parse(buf[`a/${k}.hdr`]); const e = new THREE.DataTexture(h.data, h.width, h.height, THREE.RGBAFormat, h.type); e.minFilter = e.magFilter = THREE.LinearFilter; e.mapping = THREE.EquirectangularReflectionMapping; e.flipY = true; e.needsUpdate = true;
   A[k] = pm.fromEquirectangular(e).texture; e.dispose(); }
   A.snd = buf['a/snd.mp3']; A.sndi = JSON.parse(new TextDecoder().decode(buf['a/snd.json'])); for (const k in buf) delete buf[k];
@@ -745,4 +759,4 @@ let last = 0, clock = 0; function step(dt) {
 }
 function loop(t) { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; step(dt); draw(); }
 applyCtl(); resize();
-loadAll().then(() => { buildRoom(); buildCases(); buildView(); cast(); buildProps(); reset(); const b = $('play'); b.textContent = 'Plan the job'; b.disabled = false; if (window.__test) window.__g = { arm, step, draw, game, pl, wpn, view, folk, cases, inp, aimer, start, doors, drawers, reg, TREAT, serveClerk, cops, nav, SPOTS, alarm, sendPolice, hold, slot, cfg, padKey, camShot, view, zone, tick, all, mov, use, trigger, reset, cam, THREE, smash, clock: () => clock }; else requestAnimationFrame(loop); }).catch(e => { console.error(e); $('play').textContent = 'Could not load: ' + e.message; });
+stage('download'); loadAll().then(() => { stage('building'); buildRoom(); buildCases(); buildView(); cast(); buildProps(); reset(); stage('first frames'); setTimeout(() => stage(''), 9000); const b = $('play'); b.textContent = 'Plan the job'; b.disabled = false; if (window.__test) window.__g = { arm, step, draw, game, pl, wpn, view, folk, cases, inp, aimer, start, doors, drawers, reg, TREAT, serveClerk, cops, nav, SPOTS, alarm, sendPolice, hold, slot, cfg, padKey, camShot, view, zone, tick, all, mov, use, trigger, reset, cam, THREE, smash, clock: () => clock }; else requestAnimationFrame(loop); }).catch(e => { console.error(e); stage(''); $('play').textContent = 'Could not load: ' + e.message; });
