@@ -160,11 +160,14 @@ body:has(#tedit.on) #touch{z-index:10;pointer-events:none}body:has(#tedit.on) #t
 
 <div id="pad"><div id="pads"></div><div><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="<" aria-label="Delete">&larr;</button><button data-k="0">0</button><button data-k="x" aria-label="Close">&times;</button></div></div>
 
+<div id="fps" style="position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9;color:#e8a317;font:600 20px 'Barlow Condensed',sans-serif;letter-spacing:.06em;pointer-events:none;display:none"></div>
 <div class="panel" id="settings"><div class="card">
   <h2>Settings</h2>
   <div class="row"><span>Controls</span><div class="seg" id="sCtl"><button data-v="pc">PC</button><button data-v="phone">Phone</button></div></div>
   <div class="row"><label for="sSen">Look speed</label><input id="sSen" type="range" min=".3" max="2.5" step=".05"></div>
   <div class="row"><span>Graphics</span><div class="seg" id="sQ"><button data-v="low">Low</button><button data-v="mid">Medium</button><button data-v="high">High</button></div></div>
+  <div class="row"><span>Auto quality</span><div class="seg" id="sA"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+  <div class="row"><span>Show FPS</span><div class="seg" id="sF"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
   <div class="row" id="sBtnR"><span>Touch buttons</span><button class="sec" id="sBtn" style="font-size:20px;min-height:44px;padding:6px 18px">Edit layout</button></div>
   <div class="row"><label for="sVol">Volume</label><input id="sVol" type="range" min="0" max="1" step=".05"></div>
   <div class="row" style="padding-top:18px;justify-content:flex-start"><button class="big" id="resume">Back</button><button class="sec" id="restart">Restart</button></div>
@@ -173,6 +176,10 @@ body:has(#tedit.on) #touch{z-index:10;pointer-events:none}body:has(#tedit.on) #t
 <div class="panel" id="end"><div class="card"><h2 id="e1"></h2><div id="e2"></div><div style="margin-top:20px"><button class="big" id="again">Play again</button><button class="sec" id="change">Change the plan</button></div></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.0/build/index.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
-<script type="module" src="game.js?v=d4eced"></script>
+<script type="module">
+const H="b145b7";let g="421ee6";
+try{const v=await(await fetch("ver.json?"+Date.now(),{cache:"no-store"})).json();g=v.g;const u=new URL(location.href);if(v.h!==H&&u.searchParams.get("v")!==v.h){u.searchParams.set("v",v.h);location.replace(u);await new Promise(()=>{});}}catch(e){}
+await import("./game.js?v="+g);
+</script>
 </body>
 </html>
