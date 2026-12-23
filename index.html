@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="app.json">
 <title>Robbers jewelry heist</title>
 <meta name="claude:search" content="A first-person jewelry store heist prototype. The player draws a silenced pistol, picks a lock, cuts the alarm, cracks a safe, smashes display cases and deals with guards and police in a dim, warm boutique. Plays with mouse and keyboard or touch controls. 3D shooter, robbery game, FPS.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ac:#e8a317;--ink:#f2f2f0;--dim:rgba(242,242,240,.62);--red:#e5322f;--u:clamp(.56px,min(.078vw,.139vh),1.5px)}
@@ -102,13 +102,23 @@ body.t #hp{bottom:auto;top:calc(150*var(--u))}
 #pad button{height:52px;border-radius:5px;background:#2b2f34;font-size:27px;font-weight:600}
 #pad button:active{background:var(--ac);color:#151007}
 @media (max-height:520px){#pad{width:210px;padding:10px}#pad button{height:42px}#pads{font-size:32px;margin-bottom:8px}}
+#safe{position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#bag,#hp{left:calc(48*var(--u) + env(safe-area-inset-left))}#obj,#gun{right:calc(48*var(--u) + env(safe-area-inset-right))}
+.panel{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+body.t #hp{top:calc(142*var(--u));width:calc(240*var(--u))}body.t #gun{right:auto;left:calc(48*var(--u) + env(safe-area-inset-left));top:calc(212*var(--u));text-align:left}body.t #ammo{justify-content:flex-start}body.t #ammo b{font-size:calc(58*var(--u))}
+body.t #obj{width:calc(480*var(--u))}
+.tb,#stick{opacity:var(--to,1)}
+#tedit{position:fixed;inset:0;display:none;z-index:9;background:rgba(8,8,10,.55)}#tedit.on{display:block}#tez{position:absolute;inset:0;touch-action:none}
+#teb{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#17191c;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 16px;display:grid;gap:2px;font-size:18px;font-weight:600;width:min(300px,60vw)}
+#teb b{font-size:21px}#teb label{display:flex;justify-content:space-between;align-items:center;color:var(--dim)}#teb input{width:58%;height:32px}#teb span{display:flex;gap:10px;margin-top:4px}#teb .big,#teb .sec{font-size:19px;min-height:42px;padding:6px 18px;margin:0}
+body:has(#tedit.on) #touch{z-index:10;pointer-events:none}body:has(#tedit.on) #touch *{pointer-events:none}.tb.sel,#stick.sel{outline:3px solid var(--ac);outline-offset:3px}
 </style>
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
 <div id="hud">
   <div id="hurt" class="abs"></div>
-  <div id="ctr" class="abs"><canvas id="x" width="360" height="360"></canvas></div>
+  <div id="ctr" class="abs"><canvas id="x" width="540" height="540"></canvas></div>
   <div id="bag" class="abs"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="rgba(10,12,16,.7)" stroke="rgba(255,255,255,.18)" stroke-width="6"/><circle id="ring" cx="42" cy="42" r="34" fill="none" stroke="#e8a317" stroke-width="6" stroke-linecap="round" transform="rotate(-90 42 42)" stroke-dasharray="0 214"/><path d="M30 36h24l4 20a4 4 0 0 1-4 5h-24a4 4 0 0 1-4-5zM36 36v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#f2f2f0" stroke-width="2.4" stroke-linejoin="round"/></svg><div><div id="money">$0</div><div class="lab" id="bagp">BAG 0%</div></div></div>
   <div id="obj" class="abs"><span class="lab">OBJECTIVE</span><b id="o1"></b><i id="o2"></i></div>
   <div id="hp" class="abs"><span class="lab" style="all:unset;font-size:calc(17*var(--u));font-weight:600;letter-spacing:.16em;color:var(--dim)">HEALTH</span><div id="hpb"></div></div>
@@ -125,13 +135,15 @@ body.t #hp{bottom:auto;top:calc(150*var(--u))}
   <button class="tb" id="tDraw" style="right:200px;bottom:26px">GUN</button>
   <button class="tb" id="tSwap" style="right:206px;bottom:104px">SWAP</button>
 </div>
+<div id="safe"></div>
+<div id="tedit"><div id="tez"></div><div id="teb"><b>Drag the buttons</b><label>Size<input id="teS" type="range" min=".6" max="1.7" step=".05"></label><label>Opacity<input id="teO" type="range" min=".25" max="1" step=".05"></label><span><button class="sec" id="teR">Reset</button><button class="big" id="teD">Done</button></span></div></div>
 <button id="prompt" class="abs"><span><b id="pk">E</b><span id="pt"></span><i id="pv"></i></span></button>
 <button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
 <div id="rot">Turn the phone sideways</div>
 
 <div class="panel on" id="start"><div class="card">
   <h1>Robbers</h1>
-  <p>Halden Fine Jewelry, ten minutes before closing. Two guards, nine glass cases, and a safe in the staff room.</p>
+  <p>Halden Fine Jewelry, ten minutes before closing. Four guards, nine glass cases, and a safe in the staff room.</p>
   <button class="big" id="play" disabled>Loading 0%</button><button class="sec" id="set1">Settings</button>
   <div class="keys" id="keys"><b>WASD</b><span>Move, Shift to hurry, C to crouch</span><b>1, 2</b><span>Main weapon, pistol. Press again to hide it</span><b>Mouse</b><span>Left to shoot, right to aim</span><b>E</b><span>Smash, take, open, leave</span><b>R</b><span>Reload</span><b>Esc</b><span>Settings</span></div>
 </div></div>
@@ -142,7 +154,7 @@ body.t #hp{bottom:auto;top:calc(150*var(--u))}
     <div><h3>Main weapon</h3><div class="opts" id="pW"><button class="opt" data-v="m4"><img src="a/ic_m4.webp" alt=""><span><b>M4A1-S</b>Silenced, hits hard, 25 rounds</span></button><button class="opt" data-v="mp7"><img src="a/ic_mp7.webp" alt=""><span><b>MP7</b>Loud and very fast, 30 rounds</span></button></div></div>
     <div><h3>Way in</h3><div class="opts" id="pE"><button class="opt" data-v="front"><img src="a/way_front.webp" alt=""><span><b>Front door</b>Straight into the hall</span></button><button class="opt" data-v="yard"><img src="a/way_yard.webp" alt=""><span><b>Backyard</b>Pick the lock, staff room first</span></button></div></div>
   </div>
-  <p id="side"><b>USP-S</b> comes with you either way. Once you are seen, the alarm brings eight officers in 100 seconds, unless you turn it off in the staff room.</p>
+  <p id="side"><b>USP-S</b> comes with you either way. If the clerk reaches the alarm button, eight officers arrive in 100 seconds. Aim at her to stop it, or turn the alarm off in the staff room.</p>
   <button class="big" id="go">Go in</button><button class="sec" id="back1">Back</button>
 </div></div>
 
@@ -153,6 +165,7 @@ body.t #hp{bottom:auto;top:calc(150*var(--u))}
   <div class="row"><span>Controls</span><div class="seg" id="sCtl"><button data-v="pc">PC</button><button data-v="phone">Phone</button></div></div>
   <div class="row"><label for="sSen">Look speed</label><input id="sSen" type="range" min=".3" max="2.5" step=".05"></div>
   <div class="row"><span>Graphics</span><div class="seg" id="sQ"><button data-v="low">Low</button><button data-v="mid">Medium</button><button data-v="high">High</button></div></div>
+  <div class="row" id="sBtnR"><span>Touch buttons</span><button class="sec" id="sBtn" style="font-size:20px;min-height:44px;padding:6px 18px">Edit layout</button></div>
   <div class="row"><label for="sVol">Volume</label><input id="sVol" type="range" min="0" max="1" step=".05"></div>
   <div class="row" style="padding-top:18px;justify-content:flex-start"><button class="big" id="resume">Back</button><button class="sec" id="restart">Restart</button></div>
 </div></div>
@@ -160,6 +173,6 @@ body.t #hp{bottom:auto;top:calc(150*var(--u))}
 <div class="panel" id="end"><div class="card"><h2 id="e1"></h2><div id="e2"></div><div style="margin-top:20px"><button class="big" id="again">Play again</button><button class="sec" id="change">Change the plan</button></div></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.0/build/index.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
-<script type="module" src="game.js?v=2"></script>
+<script type="module" src="game.js?v=d263d8"></script>
 </body>
 </html>
