@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Robbers jewelry heist</title>
+<meta name="claude:search" content="A first-person jewelry store heist prototype. The player draws a silenced pistol, picks a lock, cuts the alarm, cracks a safe, smashes display cases and deals with guards and police in a dim, warm boutique. Plays with mouse and keyboard or touch controls. 3D shooter, robbery game, FPS.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#e8a317;--ink:#f2f2f0;--dim:rgba(242,242,240,.62);--red:#e5322f;--u:clamp(.56px,min(.078vw,.139vh),1.5px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0a0a;color:var(--ink);font-family:'Barlow Condensed','Arial Narrow',sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.65);opacity:0;transition:opacity .5s}
+#hud.on{opacity:1}
+.abs{position:absolute}
+.lab{font-size:calc(17*var(--u));font-weight:600;letter-spacing:.16em;color:var(--dim)}
+#bag{left:calc(48*var(--u));top:calc(40*var(--u));display:flex;align-items:center;gap:calc(16*var(--u))}
+#bag svg{width:calc(84*var(--u));height:calc(84*var(--u))}
+#money{font-size:calc(46*var(--u));font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#obj{right:calc(48*var(--u));top:calc(44*var(--u));text-align:right;width:calc(420*var(--u))}
+#obj b{display:block;font-size:calc(30*var(--u));font-weight:600;line-height:1.1;margin-top:calc(4*var(--u))}
+#obj i{display:block;font-style:normal;font-size:calc(19*var(--u));color:var(--dim);margin-top:calc(5*var(--u))}
+#hp{left:calc(48*var(--u));bottom:calc(44*var(--u));width:calc(300*var(--u))}
+#hp div{display:flex;gap:calc(4*var(--u));margin-top:calc(8*var(--u))}
+#hp span{flex:1;height:calc(12*var(--u));border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+#hp span::after{content:'';display:block;height:100%;width:var(--f,100%);background:#4fd06a}
+#gun{right:calc(48*var(--u));bottom:calc(40*var(--u));text-align:right}
+#ammo{display:flex;align-items:baseline;justify-content:flex-end;gap:calc(10*var(--u));font-variant-numeric:tabular-nums}
+#ammo b{font-size:calc(74*var(--u));line-height:1}#ammo span{font-size:calc(34*var(--u));font-weight:500;color:var(--dim)}
+#kills{left:0;right:0;bottom:calc(48*var(--u));text-align:center;opacity:0}
+#kills b{display:block;font-size:calc(104*var(--u));line-height:.95}#kills span{font-size:calc(40*var(--u));font-weight:700;color:var(--red);line-height:1}#kills i{display:block;font-style:normal;font-weight:600;font-size:calc(24*var(--u));color:var(--red)}
+#say{left:0;right:0;top:22%;text-align:center;font-size:calc(30*var(--u));font-weight:600;opacity:0;transition:opacity .2s}
+#say em{font-style:normal;color:var(--ac);margin-right:.4em}
+#ctr{left:50%;top:50%;width:0;height:0}
+#ctr canvas{position:absolute;left:-90px;top:-90px;width:180px;height:180px}
+#prompt{left:50%;top:60%;transform:translateX(-50%);display:none;pointer-events:auto}
+#prompt.on{display:block}
+#prompt>span{display:flex;align-items:center;gap:calc(14*var(--u));background:rgba(10,12,16,.74);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:calc(9*var(--u)) calc(24*var(--u)) calc(9*var(--u)) calc(11*var(--u));font-size:calc(27*var(--u));font-weight:600;letter-spacing:.05em;white-space:nowrap}
+#prompt b{min-width:calc(40*var(--u));height:calc(40*var(--u));padding:0 calc(8*var(--u));border:2px solid var(--ac);border-radius:99px;color:var(--ac);display:grid;place-items:center;font-size:calc(23*var(--u))}
+#prompt i{font-style:normal;color:var(--ac)}
+#hurt{inset:0;opacity:0;background:radial-gradient(ellipse at center,rgba(90,0,0,0) 35%,rgba(120,4,4,.55) 78%,rgba(70,0,0,.9) 100%)}
+.panel{position:fixed;inset:0;display:none;background:rgba(9,8,8,.78);overflow:auto;padding:24px}
+.panel.on{display:grid;place-items:center}
+.card{width:min(560px,100%)}
+h1{font-size:clamp(56px,13vw,116px);line-height:.86;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:44px;line-height:1;margin:0 0 18px;font-weight:700}
+#start{background:linear-gradient(90deg,rgba(9,8,8,.94) 0,rgba(9,8,8,.72) 42%,rgba(9,8,8,.12) 78%)}
+#start.on{place-items:center start}
+#start .card{margin-left:max(0px,5vw)}
+#start p{font-size:22px;line-height:1.3;max-width:26em;margin:16px 0 24px;color:rgba(242,242,240,.86);font-weight:500}
+.big{display:inline-block;background:var(--ac);color:#151007;font-weight:700;font-size:27px;padding:11px 32px;border-radius:4px;min-height:52px;margin:0 10px 10px 0}
+.sec{display:inline-block;border:2px solid rgba(255,255,255,.3);font-weight:600;font-size:24px;padding:10px 24px;border-radius:4px;min-height:52px}
+.big[disabled]{background:#4a4336;color:#b7ad99;cursor:default}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:20px;font-weight:500;margin-top:20px;color:var(--dim)}
+.keys b{color:var(--ink);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;border-top:1px solid rgba(255,255,255,.13);font-size:24px;font-weight:600;flex-wrap:wrap}
+.seg{display:flex;border:2px solid rgba(255,255,255,.25);border-radius:4px}
+.seg button{padding:7px 17px;min-height:44px;font-size:21px;font-weight:600;color:var(--dim)}
+.seg button.on{background:var(--ac);color:#151007}
+input[type=range]{width:min(230px,50vw);accent-color:var(--ac);height:44px}
+.st{display:flex;justify-content:space-between;font-size:28px;font-weight:600;border-top:1px solid rgba(255,255,255,.13);padding:9px 0}
+.st b{font-weight:700}
+#touch{position:fixed;inset:0;display:none}
+#touch.on{display:block}
+#look,#move{position:absolute;top:0;bottom:0;width:50%}#look{right:0}#move{left:0}
+#stick{position:absolute;width:124px;height:124px;margin:-62px;border-radius:50%;border:7px solid rgba(255,255,255,.3);left:104px;top:calc(100% - 158px);pointer-events:none}
+#knob{position:absolute;left:31px;top:31px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.75)}
+.tb{position:absolute;border-radius:50%;background:rgba(12,12,15,.5);border:2px solid rgba(255,255,255,.34);display:grid;place-items:center;font-size:17px;font-weight:700;width:62px;height:62px}
+.tb:active{background:rgba(232,163,23,.5)}
+#gear{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;background:rgba(10,12,16,.55);display:none;place-items:center;border:1px solid rgba(255,255,255,.2)}
+#gear.on{display:grid}
+#gear svg{width:24px;height:24px}
+body.t #gun{bottom:auto;top:calc(150*var(--u));}
+body.t #hp{bottom:auto;top:calc(150*var(--u))}
+@media (orientation:portrait){#rot{display:block!important}}
+#rot{display:none;position:fixed;left:0;right:0;bottom:8px;text-align:center;font-size:18px;color:var(--dim);pointer-events:none}
+@media (max-height:520px){#start p{font-size:19px;margin:10px 0 14px}h1{font-size:60px}.keys{display:none}.panel{padding:14px}h2{font-size:32px;margin-bottom:8px}.row{min-height:50px}}
+#plan .card{width:min(1080px,100%)}
+#plan .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px}
+#plan h3{font-size:22px;font-weight:600;color:var(--dim);margin:0 0 10px;line-height:1.1}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:block;text-align:left;border:2px solid rgba(255,255,255,.18);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.05);transition:border-color .15s,background .15s}
+.opt img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#pW .opt img{object-fit:contain;padding:6px 10px}
+.opt span{display:block;padding:7px 12px 10px;font-size:19px;line-height:1.2;font-weight:500;color:var(--dim)}
+.opt b{display:block;font-size:26px;line-height:1.1;color:var(--ink);font-weight:700}
+.opt.on{border-color:var(--ac);background:rgba(232,163,23,.12)}
+#side{font-size:19px;line-height:1.3;color:var(--dim);margin:20px 0;font-weight:500;max-width:46em}
+#side b{color:var(--ink);font-weight:600}
+@media (max-width:760px) and (orientation:portrait){#plan .cols{grid-template-columns:1fr}}
+@media (max-height:520px){#plan h2{display:none}#plan h3{font-size:18px;margin-bottom:6px}.opt img{aspect-ratio:16/7}.opt b{font-size:21px}.opt span{font-size:16px;padding:4px 10px 6px}#side{font-size:16px;margin:10px 0}#plan .cols{gap:12px 20px}}
+#pad{position:fixed;right:9%;top:50%;transform:translateY(-50%);width:250px;background:#15171a;border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:16px;display:none}
+#pad.on{display:block}
+#prompt{z-index:6}#prompt.low{top:86%}#pad{z-index:7}#gear{z-index:7}.panel{z-index:10}
+#pads{background:#0b1f12;color:#6fe08c;font-size:44px;font-weight:700;text-align:center;border-radius:4px;line-height:1.35;margin-bottom:12px;font-variant-numeric:tabular-nums}
+#pad div+div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#pad button{height:52px;border-radius:5px;background:#2b2f34;font-size:27px;font-weight:600}
+#pad button:active{background:var(--ac);color:#151007}
+@media (max-height:520px){#pad{width:210px;padding:10px}#pad button{height:42px}#pads{font-size:32px;margin-bottom:8px}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0"></canvas>
+<div id="hud">
+  <div id="hurt" class="abs"></div>
+  <div id="ctr" class="abs"><canvas id="x" width="360" height="360"></canvas></div>
+  <div id="bag" class="abs"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="rgba(10,12,16,.7)" stroke="rgba(255,255,255,.18)" stroke-width="6"/><circle id="ring" cx="42" cy="42" r="34" fill="none" stroke="#e8a317" stroke-width="6" stroke-linecap="round" transform="rotate(-90 42 42)" stroke-dasharray="0 214"/><path d="M30 36h24l4 20a4 4 0 0 1-4 5h-24a4 4 0 0 1-4-5zM36 36v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#f2f2f0" stroke-width="2.4" stroke-linejoin="round"/></svg><div><div id="money">$0</div><div class="lab" id="bagp">BAG 0%</div></div></div>
+  <div id="obj" class="abs"><span class="lab">OBJECTIVE</span><b id="o1"></b><i id="o2"></i></div>
+  <div id="hp" class="abs"><span class="lab" style="all:unset;font-size:calc(17*var(--u));font-weight:600;letter-spacing:.16em;color:var(--dim)">HEALTH</span><div id="hpb"></div></div>
+  <div id="gun" class="abs"><div class="lab" id="gn" style="letter-spacing:.06em">USP-S</div><div id="ammo"><b id="a1">12</b><span id="a2">/ 36</span></div></div>
+  <div id="kills" class="abs"><b id="k1">1</b><span>KILLS</span><i id="k2"></i></div>
+  <div id="say" class="abs"><em id="s1"></em><span id="s2"></span></div>
+</div>
+<div id="touch">
+  <div id="move"></div><div id="look"></div><div id="stick"><div id="knob"></div></div>
+  <button class="tb" id="tFire" style="right:26px;bottom:78px;width:86px;height:86px">FIRE</button>
+  <button class="tb" id="tAim" style="right:124px;bottom:40px">AIM</button>
+  <button class="tb" id="tRel" style="right:128px;bottom:118px">LOAD</button>
+  <button class="tb" id="tCr" style="right:40px;bottom:182px">DUCK</button>
+  <button class="tb" id="tDraw" style="right:200px;bottom:26px">GUN</button>
+  <button class="tb" id="tSwap" style="right:206px;bottom:104px">SWAP</button>
+</div>
+<button id="prompt" class="abs"><span><b id="pk">E</b><span id="pt"></span><i id="pv"></i></span></button>
+<button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
+<div id="rot">Turn the phone sideways</div>
+
+<div class="panel on" id="start"><div class="card">
+  <h1>Robbers</h1>
+  <p>Halden Fine Jewelry, ten minutes before closing. Two guards, nine glass cases, and a safe in the staff room.</p>
+  <button class="big" id="play" disabled>Loading 0%</button><button class="sec" id="set1">Settings</button>
+  <div class="keys" id="keys"><b>WASD</b><span>Move, Shift to hurry, C to crouch</span><b>1, 2</b><span>Main weapon, pistol. Press again to hide it</span><b>Mouse</b><span>Left to shoot, right to aim</span><b>E</b><span>Smash, take, open, leave</span><b>R</b><span>Reload</span><b>Esc</b><span>Settings</span></div>
+</div></div>
+
+<div class="panel" id="plan"><div class="card">
+  <h2>Plan the job</h2>
+  <div class="cols">
+    <div><h3>Main weapon</h3><div class="opts" id="pW"><button class="opt" data-v="m4"><img src="a/ic_m4.webp" alt=""><span><b>M4A1-S</b>Silenced, hits hard, 25 rounds</span></button><button class="opt" data-v="mp7"><img src="a/ic_mp7.webp" alt=""><span><b>MP7</b>Loud and very fast, 30 rounds</span></button></div></div>
+    <div><h3>Way in</h3><div class="opts" id="pE"><button class="opt" data-v="front"><img src="a/way_front.webp" alt=""><span><b>Front door</b>Straight into the hall</span></button><button class="opt" data-v="yard"><img src="a/way_yard.webp" alt=""><span><b>Backyard</b>Pick the lock, staff room first</span></button></div></div>
+  </div>
+  <p id="side"><b>USP-S</b> comes with you either way. Once you are seen, the alarm brings eight officers in 100 seconds, unless you turn it off in the staff room.</p>
+  <button class="big" id="go">Go in</button><button class="sec" id="back1">Back</button>
+</div></div>
+
+<div id="pad"><div id="pads"></div><div><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="<" aria-label="Delete">&larr;</button><button data-k="0">0</button><button data-k="x" aria-label="Close">&times;</button></div></div>
+
+<div class="panel" id="settings"><div class="card">
+  <h2>Settings</h2>
+  <div class="row"><span>Controls</span><div class="seg" id="sCtl"><button data-v="pc">PC</button><button data-v="phone">Phone</button></div></div>
+  <div class="row"><label for="sSen">Look speed</label><input id="sSen" type="range" min=".3" max="2.5" step=".05"></div>
+  <div class="row"><span>Graphics</span><div class="seg" id="sQ"><button data-v="low">Low</button><button data-v="mid">Medium</button><button data-v="high">High</button></div></div>
+  <div class="row"><label for="sVol">Volume</label><input id="sVol" type="range" min="0" max="1" step=".05"></div>
+  <div class="row" style="padding-top:18px;justify-content:flex-start"><button class="big" id="resume">Back</button><button class="sec" id="restart">Restart</button></div>
+</div></div>
+
+<div class="panel" id="end"><div class="card"><h2 id="e1"></h2><div id="e2"></div><div style="margin-top:20px"><button class="big" id="again">Play again</button><button class="sec" id="change">Change the plan</button></div></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.0/build/index.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
