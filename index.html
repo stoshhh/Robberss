@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Robbers">
+<link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="app.json">
 <title>Robbers</title>
 <meta name="claude:search" content="A first-person jewelry store heist prototype. The player draws a silenced pistol, picks a lock, cuts the alarm, cracks a safe, smashes display cases and deals with guards and police in a dim, warm boutique. Plays with mouse and keyboard or touch controls. 3D shooter, robbery game, FPS.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -177,6 +179,7 @@ body.t #ppl{bottom:auto;top:calc(330*var(--u))}body.t #pa button{min-height:44px
 #ppl{bottom:calc(44*var(--u))}#pad #padn{display:block;font-size:22px;font-weight:600;letter-spacing:.08em;color:var(--ac);text-align:center;min-height:0}
 body.t #hM{bottom:auto;top:calc(30*var(--u))}body.t #hO{left:calc(320*var(--u) + env(safe-area-inset-left))}body.t #sl{display:none}
 #kills{display:none!important}
+body.t #gear{left:65%}body.t #say{top:27%}
 </style>
 </head>
 <body>
@@ -651,7 +654,7 @@ body.t #hM{bottom:auto;top:calc(30*var(--u))}body.t #hO{left:calc(320*var(--u) +
 
 <link rel="preload" as="image" href="a/menu_store.webp"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.0/build/index.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
 <script type="module">
-const H="26431e";let g="02a999";
+const H="98f177";let g="eb9224";
 try{const v=await(await fetch("ver.json?"+Date.now(),{cache:"no-store"})).json();g=v.g;const u=new URL(location.href);if(v.h!==H&&u.searchParams.get("v")!==v.h){u.searchParams.set("v",v.h);location.replace(u);await new Promise(()=>{});}}catch(e){}
 await import("./game.js?v="+g);
 </script>
