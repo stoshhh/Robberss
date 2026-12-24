@@ -118,6 +118,16 @@ body:has(#tedit.on) #touch{z-index:10;pointer-events:none}body:has(#tedit.on) #t
 @keyframes pulseRing{0%{transform:scale(0.8);opacity:0.9}100%{transform:scale(2.1);opacity:0}}
 .scr{position:fixed;inset:0;display:none;overflow:hidden;z-index:10;color:#f2f2f0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:normal}.scr.on{display:block}.scr *{box-sizing:content-box}.scr [style*="border-box"]{box-sizing:border-box}
 .scr .stage,.scr .bgs{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px}.scr .stage{transform:scale(var(--k,1))}.scr .bgs{transform:scale(var(--kc,1))}
+@property --fr{syntax:'<length>';inherits:false;initial-value:0px}@property --fo{syntax:'<number>';inherits:false;initial-value:0}
+.liv{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}.liv i{position:absolute;display:block;animation:lvA 26s ease-in-out var(--ld,0s) infinite}
+.liv i:nth-child(1){left:-60px;top:-260px;width:900px;height:760px;background:radial-gradient(closest-side,rgba(255,190,92,.34),rgba(255,184,84,.15) 45%,rgba(255,180,80,0))}
+.liv i:nth-child(2){left:620px;top:250px;width:860px;height:700px;background:radial-gradient(closest-side,rgba(240,160,50,.32),rgba(236,156,48,.13) 48%,rgba(232,150,40,0));animation-name:lvB;animation-duration:34s}
+.liv i:nth-child(3){left:820px;top:-220px;width:560px;height:480px;background:radial-gradient(closest-side,rgba(255,222,160,.20),rgba(255,214,150,0));animation-name:lvC;animation-duration:15s}
+@keyframes lvA{0%,100%{transform:translate(-140px,40px)}30%{transform:translate(260px,-50px) scale(1.18)}62%{transform:translate(540px,50px) scale(.94)}}
+@keyframes lvB{0%,100%{transform:translate(120px,0) scale(1.05)}40%{transform:translate(-330px,-110px) scale(.9)}74%{transform:translate(-90px,-230px) scale(1.2)}}
+@keyframes lvC{0%,100%{opacity:.55;transform:none}50%{opacity:1;transform:translate(-170px,60px)}}
+@media (prefers-reduced-motion:reduce){.liv i{animation:none}}
+.scr.off,#start.on,#plan.on,#load.on{overflow:hidden}#settings{overflow:auto}#settings .liw{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}#settings .liw .liv{left:50%;top:50%;margin:-360px 0 0 -640px;transform:scale(var(--kc,1))}#settings .card{position:relative;z-index:1}
 .scr.off{display:block;z-index:9;pointer-events:none}.scr.off .stage{animation:scrO .18s ease-in both}@keyframes scrO{to{opacity:0;translate:-26px 0}}.scr.in .stage>*{animation:scrI .42s cubic-bezier(.22,.8,.24,1) var(--fd,0s) backwards}@keyframes scrI{from{opacity:0;translate:var(--fx,0) var(--fy,0)}}.scr .stage *{transition:background-color .16s,color .16s,border-color .16s,opacity .16s}#settings.on .card{animation:setI .28s cubic-bezier(.22,.8,.24,1)}@keyframes setI{from{opacity:0;translate:0 22px}}#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60}
 .scr [data-a]{-webkit-tap-highlight-color:transparent}
 .lab,#hp>.lab{font-size:calc(16*var(--u))!important;font-weight:600;letter-spacing:.2em!important;color:rgba(242,242,240,.6)!important}
@@ -603,7 +613,7 @@ body:has(#tedit.on) #touch{z-index:10;pointer-events:none}body:has(#tedit.on) #t
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.0/build/index.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
 <script type="module">
-const H="52b1d4";let g="d3640b";
+const H="f86ab6";let g="f133e6";
 try{const v=await(await fetch("ver.json?"+Date.now(),{cache:"no-store"})).json();g=v.g;const u=new URL(location.href);if(v.h!==H&&u.searchParams.get("v")!==v.h){u.searchParams.set("v",v.h);location.replace(u);await new Promise(()=>{});}}catch(e){}
 await import("./game.js?v="+g);
 </script>
