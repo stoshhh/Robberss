@@ -164,6 +164,20 @@ body:has(#tedit.on) #touch{z-index:10;pointer-events:none}body:has(#tedit.on) #t
 #say{top:auto;bottom:calc(150*var(--u));font-size:calc(28*var(--u));font-weight:500;text-shadow:0 1px 3px #000,0 0 calc(10*var(--u)) rgba(0,0,0,.7)}#say em{font-weight:700}
 body.t #prompt>span{background:rgba(10,12,16,.6);border-radius:99px;padding:calc(9*var(--u)) calc(20*var(--u)) calc(9*var(--u)) calc(10*var(--u));min-height:44px;font-size:calc(27*var(--u))}body.t #pq{font-size:calc(24*var(--u))}
 body.t #ppl{bottom:auto;top:calc(330*var(--u))}body.t #pa button{min-height:44px;font-size:calc(26*var(--u));background:rgba(10,12,16,.55);border-radius:99px;padding:0 calc(16*var(--u));margin-top:calc(7*var(--u));width:auto;margin-left:auto}body.t #pa button b{display:none}body.t #say{bottom:auto;top:20%}
+#hO,#hR,#hM{position:absolute;color:#fff}
+#hO{left:calc(40*var(--u) + env(safe-area-inset-left));top:calc(36*var(--u));max-width:calc(400*var(--u));padding:calc(11*var(--u)) calc(17*var(--u)) calc(12*var(--u));background:rgba(10,12,16,.66);border-radius:calc(7*var(--u))}
+#o1{display:block;font-size:calc(25*var(--u));font-weight:700;line-height:1.1;letter-spacing:.02em}#o2{display:block;font-style:normal;font-size:calc(20*var(--u));font-weight:500;line-height:1.22;color:rgba(242,242,240,.82);max-height:calc(110*var(--u));margin-top:calc(5*var(--u));overflow:hidden;transition:max-height .45s cubic-bezier(.3,.7,.2,1),opacity .3s,margin .45s}#hO.min #o2{max-height:0;opacity:0;margin-top:0}#hO:not(.min){animation:tlI .25s}
+#hR{right:calc(44*var(--u) + env(safe-area-inset-right));top:calc(34*var(--u));display:flex;flex-direction:column;align-items:flex-end;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8));font-variant-numeric:tabular-nums}
+#hR>div{transition:opacity .25s,max-height .3s,margin .3s}
+#heat{display:flex;align-items:center;gap:calc(9*var(--u));font-size:calc(27*var(--u));font-weight:700;letter-spacing:.05em;margin-bottom:calc(9*var(--u));max-height:calc(40*var(--u))}#heat em{display:flex;gap:calc(5*var(--u))}#heat em u{width:calc(17*var(--u));height:calc(17*var(--u));background:rgba(255,255,255,.22);clip-path:polygon(50% 0,100% 28%,86% 82%,50% 100%,14% 82%,0 28%)}#heat em u.on{background:#e5484d}#heat.fl u.on{animation:ht .8s steps(1) infinite}@keyframes ht{0%{background:#e5484d}50%{background:#3f7fe0}}
+#hW{display:flex;align-items:center;gap:calc(9*var(--u));font-size:calc(30*var(--u));max-height:calc(44*var(--u))}#hW #gn{font-size:calc(18*var(--u));font-weight:600;letter-spacing:.14em;color:rgba(242,242,240,.75);margin-right:calc(6*var(--u));transition:opacity .3s}#a1{font-weight:700;line-height:1}#a2{font-weight:500;color:rgba(242,242,240,.66);line-height:1}#wi{height:calc(40*var(--u));width:auto;filter:brightness(0) invert(1);margin-left:calc(2*var(--u))}#hR .hid{opacity:0;max-height:0!important;margin:0!important;overflow:hidden}
+#sl{gap:calc(6*var(--u))!important;margin:calc(7*var(--u)) 0 0!important;max-height:calc(34*var(--u))}#sl i{padding:calc(1*var(--u)) calc(10*var(--u))!important;font-size:calc(17*var(--u))!important;background:rgba(10,12,16,.45)}
+#hB{display:flex;align-items:center;gap:calc(9*var(--u));margin-top:calc(9*var(--u));max-height:calc(46*var(--u))}#hB #money{font-size:calc(34*var(--u));font-weight:700;letter-spacing:.01em}#hB svg{width:calc(38*var(--u));height:calc(38*var(--u))}
+#hR #tst{position:static;margin-top:calc(14*var(--u));filter:none}
+#hM{left:calc(40*var(--u) + env(safe-area-inset-left));bottom:calc(38*var(--u));width:calc(260*var(--u))}#mm{display:block;width:calc(260*var(--u));height:calc(156*var(--u));border-radius:calc(7*var(--u))}#zn{display:inline-block;margin-bottom:calc(5*var(--u));padding:calc(3*var(--u)) calc(11*var(--u));background:rgba(10,12,16,.72);border-radius:calc(5*var(--u));font-size:calc(17*var(--u));font-weight:600;letter-spacing:.12em;opacity:0;transition:opacity .4s}
+#hpb{display:flex;gap:calc(3*var(--u));margin-top:calc(6*var(--u))}#hpb span{flex:1;height:calc(7*var(--u));border-radius:1px;background:rgba(255,255,255,.2);overflow:hidden}#hpb span::after{content:'';display:block;height:100%;width:var(--f,100%);background:#4fd06a}#hpb.lo span::after{background:#e5484d}
+#ppl{bottom:calc(44*var(--u))}#pad #padn{display:block;font-size:22px;font-weight:600;letter-spacing:.08em;color:var(--ac);text-align:center;min-height:0}
+body.t #hM{bottom:auto;top:calc(30*var(--u))}body.t #hO{left:calc(320*var(--u) + env(safe-area-inset-left))}body.t #sl{display:none}
 </style>
 </head>
 <body>
@@ -171,10 +185,11 @@ body.t #ppl{bottom:auto;top:calc(330*var(--u))}body.t #pa button{min-height:44px
 <div id="hud">
   <div id="vg" class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.65) 100%)"></div><div id="hurt" class="abs"></div>
   <div id="ctr" class="abs"><canvas id="x" width="720" height="720"></canvas></div>
-  <div id="bag" class="abs"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="rgba(10,12,16,.7)" stroke="rgba(255,255,255,.18)" stroke-width="6"/><circle id="ring" cx="42" cy="42" r="34" fill="none" stroke="#e8a317" stroke-width="6" stroke-linecap="round" transform="rotate(-90 42 42)" stroke-dasharray="0 214"/><path d="M30 36h24l4 20a4 4 0 0 1-4 5h-24a4 4 0 0 1-4-5zM36 36v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#f2f2f0" stroke-width="2.4" stroke-linejoin="round"/></svg><div><div id="money">$0</div><div class="lab" id="bagp">BAG 0%</div></div></div>
-  <div id="obj" class="abs"><span class="lab">OBJECTIVE</span><b id="o1"></b><i id="o2"></i></div>
-  <div id="hp" class="abs"><span class="lab" style="all:unset;font-size:calc(17*var(--u));font-weight:600;letter-spacing:.16em;color:var(--dim)">HEALTH</span><div id="hpb"></div></div>
-  <div id="gun" class="abs"><div class="lab" id="gn">USP-S</div><div id="ammo"><b id="a1">12</b><span id="a2">/ 36</span></div><div id="sl"><i>1</i><i>2</i><i>3</i></div></div>
+  <div id="hO"><b id="o1"></b><i id="o2"></i></div>
+  <div id="hR"><div id="heat"><span id="ht"></span><em id="hs"></em></div>
+    <div id="hW"><span id="gn"></span><b id="a1">12</b><span id="a2">36</span><img id="wi" alt=""></div><div id="sl"><i>1</i><i>2</i><i>3</i></div>
+    <div id="hB"><span id="money">$0</span><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="rgba(10,12,16,.55)" stroke="rgba(255,255,255,.25)" stroke-width="7"/><circle id="ring" cx="42" cy="42" r="34" fill="none" stroke="#e8a317" stroke-width="7" stroke-linecap="round" transform="rotate(-90 42 42)" stroke-dasharray="0 214"/><path d="M30 36h24l4 20a4 4 0 0 1-4 5h-24a4 4 0 0 1-4-5zM36 36v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><span id="bagp" hidden></span></div><div id="tst"></div></div>
+  <div id="hM"><div id="zn"></div><canvas id="mm" width="520" height="312"></canvas><div id="hpb"></div></div>
   <div id="kills" class="abs"><b id="k1">1</b><span>KILLS</span></div>
   <div id="say" class="abs"><em id="s1"></em><span id="s2"></span></div>
 </div>
@@ -191,7 +206,7 @@ body.t #ppl{bottom:auto;top:calc(330*var(--u))}body.t #pa button{min-height:44px
 <div id="tedit"><div id="tez"></div><div id="teb"><b>Drag the buttons</b><label>Size<input id="teS" type="range" min=".6" max="1.7" step=".05"></label><label>Opacity<input id="teO" type="range" min=".25" max="1" step=".05"></label><span><button class="sec" id="teR">Reset</button><button class="big" id="teD">Done</button></span></div></div>
 <div id="dots"></div>
 <button id="prompt" class="abs"><span><b id="pk"><svg viewBox="0 0 40 40"><circle class="r0" cx="20" cy="20" r="17"/><circle class="r1" id="pr" cx="20" cy="20" r="17" transform="rotate(-90 20 20)"/></svg><em id="pq">E</em></b><i id="pi"></i><span id="pt"></span></span></button>
-<div id="tst"></div><div id="ppl"><div id="pa"></div><div id="pn"><span id="pnt"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c.6-5 3.6-7.4 8-7.4s7.400 2.400 8 7.400z"/></svg></div></div>
+<div id="ppl"><div id="pa"></div><div id="pn"><span id="pnt"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c.6-5 3.6-7.4 8-7.4s7.400 2.400 8 7.400z"/></svg></div></div>
 <button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
 <div id="rot">Turn the phone sideways</div>
 
@@ -588,7 +603,7 @@ body.t #ppl{bottom:auto;top:calc(330*var(--u))}body.t #pa button{min-height:44px
 <div style="position:absolute;right:292px;bottom:36px;width:170px;height:56px;box-sizing:border-box;border-radius:8px;border:2px solid rgba(242,242,240,0.4);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;letter-spacing:0.12em;cursor:pointer" data-a="back">BACK</div>
 <div style="position:absolute;right:72px;bottom:36px;width:200px;height:56px;box-sizing:border-box;border-radius:8px;background:{{btnbg}};border:2px solid {{accent}};display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;letter-spacing:0.12em;color:{{btnfg}};cursor:pointer" data-a="eq">{{btn}}</div>
 </template>
-<div id="pad"><div id="pads"></div><div><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="<" aria-label="Delete">&larr;</button><button data-k="0">0</button><button data-k="x" aria-label="Close">&times;</button></div></div>
+<div id="pad"><div id="pads"></div><div id="padn"></div><div><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="<" aria-label="Delete">&larr;</button><button data-k="0">0</button><button data-k="x" aria-label="Close">&times;</button></div></div>
 
 <div id="fps" style="position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9;color:#e8a317;font:600 20px 'Barlow Condensed',sans-serif;letter-spacing:.06em;pointer-events:none;display:none"></div>
 <div class="panel" id="settings"><div class="card">
@@ -636,7 +651,7 @@ body.t #ppl{bottom:auto;top:calc(330*var(--u))}body.t #pa button{min-height:44px
 
 <link rel="preload" as="image" href="a/menu_store.webp"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.0/build/index.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
 <script type="module">
-const H="fc6bc0";let g="60a27b";
+const H="6542e4";let g="62e515";
 try{const v=await(await fetch("ver.json?"+Date.now(),{cache:"no-store"})).json();g=v.g;const u=new URL(location.href);if(v.h!==H&&u.searchParams.get("v")!==v.h){u.searchParams.set("v",v.h);location.replace(u);await new Promise(()=>{});}}catch(e){}
 await import("./game.js?v="+g);
 </script>
