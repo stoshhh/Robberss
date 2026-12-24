@@ -150,6 +150,20 @@ body:has(#tedit.on) #touch{z-index:10;pointer-events:none}body:has(#tedit.on) #t
 #settings h2{font-size:clamp(44px,9vh,92px);letter-spacing:.02em;margin:0 0 18px}#settings .row{font-size:21px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,242,240,.7);border-color:rgba(255,255,255,.12)}.seg{border:1px solid rgba(255,255,255,.22);border-radius:8px;overflow:hidden}.seg button{letter-spacing:.12em;text-transform:uppercase}.big,.sec{border-radius:8px;letter-spacing:.12em;text-transform:uppercase}.big{color:#14161b}
 @media (max-height:520px){#settings h2{font-size:34px}#settings .row{font-size:18px}}
 #settings .card .big{margin-top:4px}body.t #sl{display:none}body.t #obj{width:calc(420*var(--u))}body.t{--u:clamp(.62px,min(.095vw,.175vh),2px)}
+#prompt,#prompt.low{left:0;top:0;transform:none;padding:0;white-space:nowrap;filter:drop-shadow(0 1px 2px rgba(0,0,0,.75));transition:opacity .12s}
+#prompt>span,#prompt.low>span{background:none;border:0;padding:0;border-radius:0;gap:calc(9*var(--u));font-size:calc(23*var(--u));font-weight:700;letter-spacing:.05em;color:#fff;text-shadow:0 0 calc(6*var(--u)) rgba(0,0,0,.55)}
+#prompt b{position:relative;border:0;padding:0;min-width:calc(34*var(--u));width:calc(34*var(--u));height:calc(34*var(--u));color:#fff;font-size:calc(19*var(--u))}#prompt b em{font-style:normal;position:relative;line-height:1}
+#prompt b svg{position:absolute;inset:0;width:100%;height:100%}#prompt .r0{fill:rgba(10,12,16,.62);stroke:rgba(255,255,255,.92);stroke-width:2.6}#prompt .r1{fill:none;stroke:var(--ac);stroke-width:4.4;stroke-dasharray:0 107;stroke-linecap:round}#prompt.low .r0{stroke:rgba(255,255,255,.28)}
+#pi svg,.tl svg{width:calc(25*var(--u));height:calc(25*var(--u));display:block;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#pi .f,.tl .f{fill:#fff;stroke:none}
+#dots{position:fixed;inset:0;pointer-events:none;z-index:5}#dots i{position:absolute;left:0;top:0;width:calc(7*var(--u));height:calc(7*var(--u));margin:calc(-3.5*var(--u));border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 calc(4*var(--u)) rgba(0,0,0,.8);transition:opacity .2s}
+#tst{position:fixed;right:calc(48*var(--u) + env(safe-area-inset-right));top:calc(216*var(--u));z-index:6;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end;gap:calc(7*var(--u))}
+.tl{display:flex;align-items:center;gap:calc(9*var(--u));font-size:calc(25*var(--u));font-weight:600;letter-spacing:.03em;color:#fff;font-variant-numeric:tabular-nums;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8));animation:tlI .22s cubic-bezier(.2,.8,.3,1)}.tl.o{opacity:0;transform:translateX(calc(14*var(--u)));transition:opacity .35s,transform .35s}@keyframes tlI{from{opacity:0;transform:translateX(calc(22*var(--u)))}}
+#ppl{position:fixed;right:calc(48*var(--u) + env(safe-area-inset-right));bottom:calc(206*var(--u));z-index:6;text-align:right;opacity:0;visibility:hidden;transition:opacity .16s;font-weight:700;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8));pointer-events:none}#ppl.on{opacity:1;visibility:visible}
+#pa button{display:flex;align-items:center;justify-content:flex-end;gap:calc(10*var(--u));width:100%;min-height:calc(36*var(--u));font-size:calc(22*var(--u));font-weight:700;letter-spacing:.06em;pointer-events:auto}#pa button b{display:grid;place-items:center;width:calc(30*var(--u));height:calc(30*var(--u));border-radius:50%;border:calc(2*var(--u)) solid rgba(255,255,255,.92);background:rgba(10,12,16,.6);font-size:calc(17*var(--u))}#ppl.busy #pa{opacity:.35}
+#pn{display:flex;align-items:center;justify-content:flex-end;gap:calc(10*var(--u));border-top:calc(1.5*var(--u)) solid rgba(255,255,255,.4);margin-top:calc(6*var(--u));padding-top:calc(7*var(--u));font-size:calc(20*var(--u));letter-spacing:.08em;color:rgba(242,242,240,.85)}#pn svg{width:calc(24*var(--u));height:calc(24*var(--u));margin-right:calc(3*var(--u));fill:rgba(242,242,240,.85)}
+#say{top:auto;bottom:calc(150*var(--u));font-size:calc(28*var(--u));font-weight:500;text-shadow:0 1px 3px #000,0 0 calc(10*var(--u)) rgba(0,0,0,.7)}#say em{font-weight:700}
+body.t #prompt>span{background:rgba(10,12,16,.6);border-radius:99px;padding:calc(9*var(--u)) calc(20*var(--u)) calc(9*var(--u)) calc(10*var(--u));min-height:44px;font-size:calc(27*var(--u))}body.t #pq{font-size:calc(24*var(--u))}
+body.t #ppl{bottom:auto;top:calc(330*var(--u))}body.t #pa button{min-height:44px;font-size:calc(26*var(--u));background:rgba(10,12,16,.55);border-radius:99px;padding:0 calc(16*var(--u));margin-top:calc(7*var(--u));width:auto;margin-left:auto}body.t #pa button b{display:none}body.t #say{bottom:auto;top:20%}
 </style>
 </head>
 <body>
@@ -175,7 +189,9 @@ body:has(#tedit.on) #touch{z-index:10;pointer-events:none}body:has(#tedit.on) #t
 </div>
 <div id="safe"></div>
 <div id="tedit"><div id="tez"></div><div id="teb"><b>Drag the buttons</b><label>Size<input id="teS" type="range" min=".6" max="1.7" step=".05"></label><label>Opacity<input id="teO" type="range" min=".25" max="1" step=".05"></label><span><button class="sec" id="teR">Reset</button><button class="big" id="teD">Done</button></span></div></div>
-<button id="prompt" class="abs"><span><b id="pk">E</b><span id="pt"></span><i id="pv"></i></span></button>
+<div id="dots"></div>
+<button id="prompt" class="abs"><span><b id="pk"><svg viewBox="0 0 40 40"><circle class="r0" cx="20" cy="20" r="17"/><circle class="r1" id="pr" cx="20" cy="20" r="17" transform="rotate(-90 20 20)"/></svg><em id="pq">E</em></b><i id="pi"></i><span id="pt"></span></span></button>
+<div id="tst"></div><div id="ppl"><div id="pa"></div><div id="pn"><span id="pnt"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c.6-5 3.6-7.4 8-7.4s7.400 2.400 8 7.400z"/></svg></div></div>
 <button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
 <div id="rot">Turn the phone sideways</div>
 
@@ -620,7 +636,7 @@ body:has(#tedit.on) #touch{z-index:10;pointer-events:none}body:has(#tedit.on) #t
 
 <link rel="preload" as="image" href="a/menu_store.webp"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.0/build/index.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
 <script type="module">
-const H="f014e0";let g="31a0bb";
+const H="fc6bc0";let g="60a27b";
 try{const v=await(await fetch("ver.json?"+Date.now(),{cache:"no-store"})).json();g=v.g;const u=new URL(location.href);if(v.h!==H&&u.searchParams.get("v")!==v.h){u.searchParams.set("v",v.h);location.replace(u);await new Promise(()=>{});}}catch(e){}
 await import("./game.js?v="+g);
 </script>
