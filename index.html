@@ -640,7 +640,7 @@ body.t #vg{display:none}body.t #ctr canvas{left:-70px;top:-70px;width:140px;heig
   <div class="row"><span>Auto quality</span><div class="seg" id="sA"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
   <div class="row" id="sFsR"><span>Full screen</span><div class="seg" id="sFs"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
   <div class="row"><span>Show FPS</span><div class="seg" id="sF"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
-  <div class="row" id="sBtnR"><span>Touch buttons</span><button class="sec" id="sBtn" style="font-size:20px;min-height:44px;padding:6px 18px">Edit layout</button></div><div class="row" id="sPTR"><span>Speed test</span><button class="sec" id="sPT">Run</button></div>
+  <div class="row" id="sBtnR"><span>Touch buttons</span><button class="sec" id="sBtn" style="font-size:20px;min-height:44px;padding:6px 18px">Edit layout</button></div><div class="row" id="sPTR"><span>Speed test</span><button class="sec" id="sPT">Run</button></div><div id="sPL" style="font-size:17px;line-height:1.35;color:rgba(242,242,240,.75);padding:2px 0 10px"></div>
   <div class="row"><label for="sVol">Volume</label><input id="sVol" type="range" min="0" max="1" step=".05"></div>
   </div><div class="row" style="padding-top:18px;justify-content:flex-start;border:0"><button class="big" id="resume">Back</button><button class="sec" id="restart">Restart</button><button class="sec" id="toMenu">Exit to menu</button></div>
 </div></div>
@@ -678,7 +678,7 @@ body.t #vg{display:none}body.t #ctr canvas{left:-70px;top:-70px;width:140px;heig
 
 <link rel="preload" as="image" href="a/menu_store.webp"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.0/build/index.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
 <script type="module">
-const H="77cc31";let g="4b93a1";
+const H="9f7d09";let g="1bd0c5";
 try{const v=await(await fetch("ver.json?"+Date.now(),{cache:"no-store"})).json();g=v.g;const u=new URL(location.href);if(v.h!==H&&u.searchParams.get("v")!==v.h){u.searchParams.set("v",v.h);location.replace(u);await new Promise(()=>{});}}catch(e){}
 await import("./game.js?v="+g);
 </script>
