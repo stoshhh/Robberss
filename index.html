@@ -640,6 +640,7 @@ body.t #fps{left:auto!important;right:calc(50% - 210px);transform:none!important
   <div class="row"><span>Controls</span><div class="seg" id="sCtl"><button data-v="pc">PC</button><button data-v="phone">Phone</button></div></div>
   <div class="row"><label for="sSen">Look speed</label><input id="sSen" type="range" min=".3" max="2.5" step=".05"></div>
   <div class="row"><span>Graphics</span><div class="seg" id="sQ"><button data-v="low">Low</button><button data-v="mid">Medium</button><button data-v="high">High</button></div></div>
+  <div class="row"><span>Resolution</span><div class="seg" id="sRs"><button data-v="light">Light</button><button data-v="full">Full</button></div></div>
   <div class="row"><span>Auto quality</span><div class="seg" id="sA"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
   <div class="row" id="sFsR"><span>Full screen</span><div class="seg" id="sFs"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
   <div class="row"><span>Show FPS</span><div class="seg" id="sF"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
@@ -681,7 +682,7 @@ body.t #fps{left:auto!important;right:calc(50% - 210px);transform:none!important
 
 <link rel="preload" as="image" href="a/menu_store.webp"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.0/build/index.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
 <script type="module">
-const H="93e921";let g="323803";
+const H="6803e8";let g="5b793e";
 try{const v=await(await fetch("ver.json?"+Date.now(),{cache:"no-store"})).json();g=v.g;const u=new URL(location.href);if(v.h!==H&&u.searchParams.get("v")!==v.h){u.searchParams.set("v",v.h);location.replace(u);await new Promise(()=>{});}}catch(e){}
 await import("./game.js?v="+g);
 </script>
