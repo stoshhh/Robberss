@@ -205,6 +205,7 @@ body.t #ppl{right:calc(184px + env(safe-area-inset-right));filter:none}body.t #p
 #stick{border:2px solid rgba(255,255,255,.26);background:rgba(10,12,16,.1)}#knob{left:36px;top:36px;background:rgba(255,255,255,.42)}
 body.t #vg{display:none}body.t #ctr canvas{left:-70px;top:-70px;width:140px;height:140px}
 #sPTR,#sPL{display:none!important}
+.row:has(#sA){display:none!important}
 body.t #fps{left:auto!important;right:calc(50% - 210px);transform:none!important;font-size:15px!important;letter-spacing:.03em!important;white-space:nowrap}
 </style>
 </head>
@@ -680,7 +681,7 @@ body.t #fps{left:auto!important;right:calc(50% - 210px);transform:none!important
 
 <link rel="preload" as="image" href="a/menu_store.webp"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.0/build/index.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
 <script type="module">
-const H="21489b";let g="ba4aa1";
+const H="93e921";let g="e2dd1b";
 try{const v=await(await fetch("ver.json?"+Date.now(),{cache:"no-store"})).json();g=v.g;const u=new URL(location.href);if(v.h!==H&&u.searchParams.get("v")!==v.h){u.searchParams.set("v",v.h);location.replace(u);await new Promise(()=>{});}}catch(e){}
 await import("./game.js?v="+g);
 </script>
